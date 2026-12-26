@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rooftop Duel 3D — Remotion Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070a12;
+      --card: #0f1624;
+      --border: #1f2b40;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #facc15;
+      --blue: #60a5fa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b2238 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 960px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 1.25rem; font-weight: 700; }
+    .meta { font-size: 0.85rem; color: var(--muted); }
+    .player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      background: #000;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-primary {
+      background: var(--accent);
+      color: #090d16;
+    }
+    .btn-secondary {
+      background: #172033;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .scenes {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .cue {
+      background: #0b111d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .cue:hover { border-color: var(--blue); }
+    .cue strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.78rem;
+      margin-bottom: 2px;
+    }
+    .note {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Rooftop Duel 3D</h1>
+      <span class="meta">1280×720 · 30 fps · 22 detik · H.264 + AAC (3.1 MB)</span>
+    </header>
+
+    <div class="player">
+      <video id="vid" controls playsinline preload="metadata">
+        <source src="./rooftop-duel-3d.mp4" type="video/mp4" />
+        Browser kamu tidak mendukung pemutaran video HTML5.
+      </video>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="./rooftop-duel-3d.mp4" download="rooftop-duel-3d.mp4">Unduh MP4 (3.1 MB)</a>
+      <a class="btn btn-secondary" href="https://github.com/greaterdarkness360-ops/remotion-studio">Lihat Kode Sumber</a>
+    </div>
+
+    <div class="scenes">
+      <button class="cue" data-t="0"><strong>0:00 — Shot 1</strong>Pria berjas hitam (full body → close-up)</button>
+      <button class="cue" data-t="6.8"><strong>0:06 — Shot 2</strong>Pria kemeja kuning di atap 5m</button>
+      <button class="cue" data-t="10.7"><strong>0:10 — Shot 3</strong>Lompatan 5 meter (wide pullback)</button>
+      <button class="cue" data-t="12.6"><strong>0:12 — Shot 4</strong>Dentuman, tanah retak &amp; debu</button>
+      <button class="cue" data-t="16.9"><strong>0:16 — Shot 5</strong>Tinju kanan, orbit &amp; tangkisan</button>
+      <button class="cue" data-t="18.3"><strong>0:18 — Shot 6</strong>Debu buyar &amp; visual jernih</button>
+    </div>
+
+    <p class="note">Dibuat otomatis dengan Remotion + Three.js + FFmpeg.</p>
+  </main>
+
+  <script>
+    const v = document.getElementById('vid');
+    document.querySelectorAll('.cue').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        v.currentTime = Number(btn.dataset.t);
+        v.play().catch(() => {});
+      });
+    });
+  </script>
+</body>
+</html>
