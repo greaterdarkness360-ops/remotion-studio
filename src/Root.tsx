@@ -2,6 +2,8 @@ import React from 'react';
 import {Composition} from 'remotion';
 import {CinemaIntro, CinemaIntroProps} from './compositions/CinemaIntro';
 import {VerticalShort, VerticalShortProps} from './compositions/VerticalShort';
+import {RooftopDuel3D} from './compositions/RooftopDuel3D';
+import {FPS, TOTAL_FRAMES} from './fight3d/sceneTimeline';
 
 export const RemotionRoot: React.FC = () => {
   const defaultCinemaProps: CinemaIntroProps = {
@@ -18,6 +20,14 @@ export const RemotionRoot: React.FC = () => {
 
   return (
     <>
+      <Composition
+        id="RooftopDuel3D"
+        component={RooftopDuel3D}
+        durationInFrames={TOTAL_FRAMES}
+        fps={FPS}
+        width={1280}
+        height={720}
+      />
       <Composition
         id="CinemaIntro"
         component={CinemaIntro as unknown as React.FC<Record<string, unknown>>}
