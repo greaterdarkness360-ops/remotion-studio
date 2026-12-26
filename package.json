@@ -1,0 +1,27 @@
+{
+  "name": "remotion-studio",
+  "version": "1.0.0",
+  "description": "Reusable Remotion + FFmpeg video & animation studio template",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "build": "remotion bundle",
+    "render": "bash scripts/render.sh CinemaIntro out/cinema-intro.mp4",
+    "render:short": "bash scripts/render.sh VerticalShort out/vertical-short.mp4",
+    "concat": "bash scripts/concat.sh",
+    "setup": "bash scripts/setup.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}
